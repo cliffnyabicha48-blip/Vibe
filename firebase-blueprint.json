@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account and PII settings isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "email": { "type": "string", "description": "Optional user email address." },
+        "phone": { "type": "string", "description": "Optional phone number for system dialer handoff." },
+        "savedReelIds": { "type": "array", "description": "Bounded list of saved reel IDs." },
+        "streakCount": { "type": "integer", "description": "Creator activity streak count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "streakCount", "createdAt", "updatedAt"]
+    },
+    "ReelSignal": {
+      "title": "ReelSignal",
+      "description": "Per-user watch time, likes, and comments tracking signal for personalized reel recommendations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "reelId": { "type": "string", "description": "Tracked reel ID." },
+        "authorId": { "type": "string", "description": "Reel creator UID." },
+        "tags": { "type": "array", "description": "Tags on the watched reel." },
+        "soundtrackMood": { "type": "string", "description": "Soundtrack mood of the reel." },
+        "watchTimeMs": { "type": "integer", "description": "Accumulated watch time in milliseconds." },
+        "liked": { "type": "boolean", "description": "Whether the user liked this reel." },
+        "commented": { "type": "boolean", "description": "Whether the user commented on this reel." },
+        "completedLoopCount": { "type": "integer", "description": "Number of watch loops completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "reelId", "authorId", "tags", "soundtrackMood", "watchTimeMs", "liked", "commented", "completedLoopCount", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public non-PII creator profile for stories, reels, chat contacts, and call directory.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Display name." },
+        "handle": { "type": "string", "description": "Creator handle." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL." },
+        "bio": { "type": "string", "description": "Short creator bio." },
+        "vibeStatus": { "type": "string", "description": "Current live vibe mood status." },
+        "online": { "type": "boolean", "description": "Presence indicator." },
+        "discoverable": { "type": "boolean", "description": "Whether profile appears in directory list queries." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "handle", "vibeStatus", "online", "discoverable", "createdAt", "updatedAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Ephemeral social story with backdrop or photo, vibe tag, and optional live poll.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Author UID." },
+        "authorName": { "type": "string", "description": "Author display name." },
+        "authorHandle": { "type": "string", "description": "Author handle." },
+        "authorPhotoUrl": { "type": "string", "description": "Optional author photo URL." },
+        "caption": { "type": "string", "description": "Story caption overlay." },
+        "mediaBase64": { "type": "string", "description": "Optional compressed JPEG base64 data URI from Photo Picker." },
+        "backdropKey": { "type": "string", "description": "Backdrop theme key (sunset, synth, coastal, neon_coral, photo)." },
+        "vibeTag": { "type": "string", "description": "Mood or music tag." },
+        "pollQuestion": { "type": "string", "description": "Optional live poll question." },
+        "pollOptionA": { "type": "string", "description": "Optional poll option A." },
+        "pollOptionB": { "type": "string", "description": "Optional poll option B." },
+        "pollVotesA": { "type": "integer", "description": "Poll A vote count." },
+        "pollVotesB": { "type": "integer", "description": "Poll B vote count." },
+        "reactionCount": { "type": "integer", "description": "Total reaction count." },
+        "viewCount": { "type": "integer", "description": "Total view count." },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "authorName", "authorHandle", "caption", "backdropKey", "vibeTag", "pollVotesA", "pollVotesB", "reactionCount", "viewCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "StoryInteraction": {
+      "title": "StoryInteraction",
+      "description": "Per-viewer story view, reaction emoji, and poll vote.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Viewer UID." },
+        "storyId": { "type": "string", "description": "Parent story ID." },
+        "authorId": { "type": "string", "description": "Denormalized story author UID." },
+        "reactionEmoji": { "type": "string", "description": "Optional reaction emoji." },
+        "pollChoice": { "type": "string", "enum": ["A", "B"] },
+        "viewed": { "type": "boolean", "description": "Whether story was viewed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "storyId", "authorId", "viewed", "createdAt", "updatedAt"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "Short-form vertical reel with optional video stream or visual backdrop, soundtrack mood, and live counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Creator UID." },
+        "authorName": { "type": "string", "description": "Creator name." },
+        "authorHandle": { "type": "string", "description": "Creator handle." },
+        "authorPhotoUrl": { "type": "string", "description": "Optional creator avatar." },
+        "title": { "type": "string", "description": "Reel title." },
+        "caption": { "type": "string", "description": "Reel description." },
+        "videoUrl": { "type": "string", "description": "Optional HTTPS video URL for ExoPlayer." },
+        "mediaBase64": { "type": "string", "description": "Optional compressed cover JPEG base64." },
+        "backdropKey": { "type": "string", "description": "Visual theme key." },
+        "soundtrackMood": { "type": "string", "description": "Audio mood label." },
+        "tags": { "type": "array", "description": "Bounded hashtag list." },
+        "likeCount": { "type": "integer", "description": "Total likes." },
+        "commentCount": { "type": "integer", "description": "Total comments." },
+        "shareCount": { "type": "integer", "description": "Total shares." },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "authorName", "authorHandle", "title", "caption", "backdropKey", "soundtrackMood", "tags", "likeCount", "commentCount", "shareCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "ReelComment": {
+      "title": "ReelComment",
+      "description": "Real-time comment on a reel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Comment author UID." },
+        "reelId": { "type": "string", "description": "Parent reel ID." },
+        "authorName": { "type": "string", "description": "Author name." },
+        "authorHandle": { "type": "string", "description": "Author handle." },
+        "authorPhotoUrl": { "type": "string", "description": "Optional avatar URL." },
+        "text": { "type": "string", "description": "Comment body." },
+        "replyToName": { "type": "string", "description": "Optional target display name if replying." },
+        "likeCount": { "type": "integer", "description": "Comment likes." },
+        "pinned": { "type": "boolean", "description": "Pinned by reel creator." },
+        "reelVisibility": { "type": "string", "enum": ["public", "private"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "reelId", "authorName", "authorHandle", "text", "likeCount", "pinned", "reelVisibility", "createdAt", "updatedAt"]
+    },
+    "ReelLike": {
+      "title": "ReelLike",
+      "description": "Tracks user like state on a reel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Liker UID." },
+        "reelId": { "type": "string", "description": "Reel ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "reelId", "createdAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct messaging thread between participants with typing indicator.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array", "description": "1 to 2 participant UIDs." },
+        "participantNames": { "type": "object", "description": "Map of UID to display name." },
+        "lastMessageText": { "type": "string", "description": "Preview of last message." },
+        "lastMessageSenderId": { "type": "string", "description": "Sender UID of last message." },
+        "typingUserId": { "type": "string", "description": "Optional UID currently typing." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["participantUids", "participantNames", "lastMessageText", "lastMessageSenderId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time text, story reply, reel share, or call event message.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "description": "Parent chat ID." },
+        "senderId": { "type": "string", "description": "Sender UID." },
+        "senderName": { "type": "string", "description": "Sender name." },
+        "participantUids": { "type": "array", "description": "Denormalized participant UIDs." },
+        "text": { "type": "string", "description": "Message body." },
+        "messageType": { "type": "string", "enum": ["TEXT", "MEDIA", "STORY_REPLY", "REEL_SHARE", "CALL_EVENT", "VIBE_AUDIO"] },
+        "attachmentTitle": { "type": "string", "description": "Optional story/reel/call context title." },
+        "mediaBase64": { "type": "string", "description": "Optional compressed JPEG base64 photo attachment." },
+        "reactionEmoji": { "type": "string", "description": "Optional emoji reaction." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["chatId", "senderId", "senderName", "participantUids", "text", "messageType", "createdAt", "updatedAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "Real-time in-app audio/video call signaling and session log.",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string", "description": "Caller UID." },
+        "callerName": { "type": "string", "description": "Caller name." },
+        "calleeId": { "type": "string", "description": "Callee UID." },
+        "calleeName": { "type": "string", "description": "Callee name." },
+        "participantUids": { "type": "array", "description": "2 participant UIDs." },
+        "callType": { "type": "string", "enum": ["AUDIO", "VIDEO"] },
+        "status": { "type": "string", "enum": ["RINGING", "CONNECTED", "ENDED", "DECLINED"] },
+        "durationSeconds": { "type": "integer", "description": "Duration in seconds." },
+        "muted": { "type": "boolean", "description": "Mute toggle." },
+        "cameraEnabled": { "type": "boolean", "description": "Camera toggle." },
+        "livePulseEmoji": { "type": "string", "description": "Optional live reaction emoji during call." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["callerId", "callerName", "calleeId", "calleeName", "participantUids", "callType", "status", "durationSeconds", "muted", "cameraEnabled", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account and PII settings."
+    },
+    "/users/{userId}/reel_signals/{reelId}": {
+      "schema": { "$ref": "#/entities/ReelSignal" },
+      "description": "Per-user watch time, likes, and comments signals for personalized reel ranking."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII creator profiles."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Community and personal stories."
+    },
+    "/stories/{storyId}/interactions/{viewerId}": {
+      "schema": { "$ref": "#/entities/StoryInteraction" },
+      "description": "Per-viewer story reactions, views, and poll votes."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/Reel" },
+      "description": "Vertical reels feed."
+    },
+    "/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ReelComment" },
+      "description": "Real-time reel comments."
+    },
+    "/reels/{reelId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/ReelLike" },
+      "description": "Per-user reel likes."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Real-time direct message conversations."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a chat thread."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "In-app live call sessions and history."
+    }
+  }
+}

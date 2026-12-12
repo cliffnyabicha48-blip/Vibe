@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Vibe</string>
+    <string name="sign_in_tagline">Real videos, stories, live comments, texts &amp; calls.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_reels">Reels</string>
+    <string name="tab_create">Create</string>
+    <string name="tab_connect">Inbox</string>
+    <string name="tab_profile">Profile</string>
+</resources>

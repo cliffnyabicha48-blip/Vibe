@@ -1,0 +1,6 @@
+{
+  "name": "Vibe",
+  "description": "A social Android app for posting stories, watching vertical reels, real-time commenting, and instant messaging and calling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
